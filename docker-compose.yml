@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      TZ: ${TZ:-Africa/Cairo}
+    ports:
+      - "5080:8080"
+    volumes:
+      - booking-data:/data
+
+  web:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+volumes:
+  booking-data:
