@@ -119,7 +119,16 @@ public sealed class BookingService(AppDbContext db, OfficeClock clock) : IBookin
             return Error.Validation("This booking has already ended and can't be cancelled.");
 
         db.Bookings.Remove(booking);
-        await db.SaveChangesAsync(cancellationToken);
+
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Error.NotFound($"Booking {bookingId} was not found.");
+        }
+
         return Result.Success();
     }
 }
