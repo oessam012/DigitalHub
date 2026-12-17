@@ -1,0 +1,26 @@
+<mat-form-field>
+  <mat-label>Start</mat-label>
+  <mat-select [formControl]="start()" (selectionChange)="keepEndValid()">
+    @for (time of startTimes(date()); track time) {
+      <mat-option [value]="time">{{ time }}</mat-option>
+    }
+  </mat-select>
+  <mat-error>Choose a start time.</mat-error>
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>End</mat-label>
+  <mat-select [formControl]="end()">
+    <mat-select-trigger>{{ end().value }}</mat-select-trigger>
+    @if (start().value; as from) {
+      @for (time of endTimes(from); track time) {
+        <mat-option [value]="time"
+          >{{ time }} <span class="muted">({{ durationLabel(from, time) }})</span></mat-option
+        >
+      }
+    } @else {
+      <mat-option disabled>Choose a start time first</mat-option>
+    }
+  </mat-select>
+  <mat-error>Choose an end time.</mat-error>
+</mat-form-field>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  @switch (name()) {
+    @case ('calendar') {
+      <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+    }
+    @case ('previous') {
+      <path d="M15 5l-7 7 7 7" />
+    }
+    @case ('next') {
+      <path d="M9 5l7 7-7 7" />
+    }
+    @case ('people') {
+      <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7M18 14.5a5 5 0 0 1 4 4.5v2" />
+    }
+    @case ('floor') {
+      <path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" />
+    }
+  }
+</svg>

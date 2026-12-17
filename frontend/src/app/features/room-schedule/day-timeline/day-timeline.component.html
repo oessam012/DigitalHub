@@ -1,0 +1,22 @@
+<div class="bar">
+  @for (gap of gaps(); track gap.start) {
+    <button
+      type="button"
+      class="gap"
+      [style.left.%]="gap.left"
+      [style.width.%]="gap.width"
+      [attr.aria-label]="'Book from ' + gap.start + ', free until ' + gap.end"
+      [title]="'Free ' + gap.start + ' – ' + gap.end"
+      (click)="picked.emit(gap)"
+    ></button>
+  }
+  @for (block of booked(); track block.id) {
+    <span class="booked" [style.left.%]="block.left" [style.width.%]="block.width" [title]="block.label"></span>
+  }
+</div>
+<div class="hours nums" aria-hidden="true">
+  @for (hour of hours; track hour.label) {
+    <span [style.left.%]="hour.left">{{ hour.label }}</span>
+  }
+</div>
+<p class="legend muted"><span class="key free"></span> Free, select to book <span class="key taken"></span> Booked</p>

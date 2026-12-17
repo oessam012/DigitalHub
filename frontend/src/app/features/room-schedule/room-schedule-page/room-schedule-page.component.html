@@ -1,0 +1,62 @@
+<a class="back" routerLink="/rooms">← All rooms</a>
+<header class="page-header">
+  <h1>{{ schedule.room()?.name ?? 'Room' }}</h1>
+  @if (schedule.room(); as room) {
+    <p class="muted">{{ room.capacity }} people · Floor {{ room.floor }}</p>
+  }
+</header>
+
+<div class="toolbar">
+  <mat-form-field class="room">
+    <mat-label>Room</mat-label>
+    <mat-select
+      [value]="schedule.roomId()"
+      [disabled]="schedule.rooms().length === 0"
+      (selectionChange)="schedule.showRoom($event.value)"
+    >
+      @for (room of schedule.rooms(); track room.id) {
+        <mat-option [value]="room.id">{{ room.name }} ({{ room.capacity }} people)</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <div class="day">
+    <button matIconButton type="button" aria-label="Previous day" (click)="schedule.moveDay(-1)">
+      <app-icon name="previous" />
+    </button>
+    <app-date-field [value]="schedule.date()" (valueChange)="schedule.showDate($event)" />
+    <button matIconButton type="button" aria-label="Next day" (click)="schedule.moveDay(1)">
+      <app-icon name="next" />
+    </button>
+  </div>
+</div>
+
+<div class="layout">
+  <section>
+    <h2>{{ dayLabel() }}</h2>
+    <app-load-state [loading]="schedule.loading()" [error]="schedule.error()" (retry)="schedule.reload()" />
+
+    @if (schedule.bookings(); as bookings) {
+      <app-day-timeline
+        class="card"
+        [date]="schedule.date()"
+        [bookings]="bookings"
+        (picked)="schedule.pickFreeTime($event)"
+      />
+      @if (bookings.length > 0) {
+        <app-booking-list [bookings]="bookings" (changed)="schedule.reload()" />
+      } @else {
+        <p class="empty"><strong>No bookings</strong> Nobody has booked this room for this day.</p>
+      }
+    }
+  </section>
+
+  <aside>
+    <app-booking-form
+      [roomId]="schedule.roomId()"
+      [date]="schedule.date()"
+      [slot]="schedule.slot()"
+      (booked)="schedule.reload()"
+      (slotTaken)="schedule.reload()"
+    />
+  </aside>
+</div>

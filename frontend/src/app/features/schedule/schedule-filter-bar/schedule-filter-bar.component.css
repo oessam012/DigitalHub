@@ -1,0 +1,19 @@
+.range {
+  width: 270px;
+}
+.room {
+  width: 180px;
+}
+@media (max-width: 600px) {
+  .range,
+  .room {
+    width: 100%;
+  }
+  mat-button-toggle-group {
+    width: 100%;
+  }
+  mat-button-toggle {
+    flex: 1;
+    --mat-button-toggle-label-text-size: 0.8rem;
+  }
+}

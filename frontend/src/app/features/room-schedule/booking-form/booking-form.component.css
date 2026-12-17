@@ -1,0 +1,13 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+.hint {
+  font-size: 0.875rem;
+  margin-top: -0.4rem;
+}
+.over {
+  margin-top: 1rem;
+}

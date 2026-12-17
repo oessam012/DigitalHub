@@ -1,0 +1,35 @@
+<ul>
+  @for (booking of bookings(); track booking.id) {
+    <li [class.ended]="isInPast(booking.endTime)">
+      <span class="time nums">{{ timeOf(booking.startTime) }} – {{ timeOf(booking.endTime) }}</span>
+      <span class="info">
+        <strong>{{ booking.title }}</strong>
+        <span class="muted">{{ booking.bookedBy }}</span>
+      </span>
+      @if (rooms().length > 0) {
+        <a class="room" [routerLink]="['/rooms', booking.roomId]" [queryParams]="{ date: dateOf(booking.startTime) }">
+          {{ roomNames().get(booking.roomId) }}
+        </a>
+      }
+      <span class="action">
+        @if (isInPast(booking.endTime)) {
+          <span class="badge">Ended</span>
+        } @else {
+          @if (isInPast(booking.startTime)) {
+            <span class="badge now">In progress</span>
+          }
+          <button
+            matButton
+            type="button"
+            class="cancel"
+            [disabled]="cancellingId() === booking.id"
+            [attr.aria-label]="'Cancel ' + booking.title"
+            (click)="cancel(booking)"
+          >
+            {{ cancellingId() === booking.id ? 'Cancelling…' : 'Cancel' }}
+          </button>
+        }
+      </span>
+    </li>
+  }
+</ul>

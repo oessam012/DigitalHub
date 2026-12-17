@@ -1,0 +1,18 @@
+.count {
+  margin-top: 1.25rem;
+}
+section {
+  margin-top: 1.25rem;
+}
+section h2 {
+  margin-bottom: 0.6rem;
+}
+.empty {
+  margin-top: 1.25rem;
+}
+mat-paginator {
+  margin-top: 1rem;
+}
+app-load-state {
+  margin-top: 1rem;
+}

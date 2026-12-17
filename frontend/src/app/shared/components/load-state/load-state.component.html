@@ -1,0 +1,8 @@
+@if (error()) {
+  <div class="alert alert-error" role="alert">
+    <span>{{ error() }}</span>
+    <button matButton="outlined" type="button" (click)="retry.emit()">Try again</button>
+  </div>
+} @else if (loading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Loading" />
+}

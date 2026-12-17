@@ -1,0 +1,46 @@
+<header class="page-header">
+  <h1>Find a room</h1>
+  <p class="muted">See which rooms are free at the time you need.</p>
+</header>
+
+<form class="card" [formGroup]="form" (ngSubmit)="search()" novalidate>
+  <div class="fields">
+    <app-date-field
+      [value]="form.controls.date.value"
+      [min]="today"
+      (valueChange)="form.controls.date.setValue($event)"
+    />
+    <app-time-slot-fields
+      [start]="form.controls.startTime"
+      [end]="form.controls.endTime"
+      [date]="form.controls.date.value || today"
+    />
+    <mat-form-field>
+      <mat-label>People</mat-label>
+      <input matInput type="number" min="1" formControlName="minCapacity" />
+      <mat-error>Enter 1 or more.</mat-error>
+    </mat-form-field>
+    <button matButton="filled" type="submit" [disabled]="loading()">{{ loading() ? 'Searching…' : 'Search' }}</button>
+  </div>
+
+  @if (formError ?? error(); as message) {
+    <div class="alert alert-error" role="alert">{{ message }}</div>
+  }
+</form>
+
+@if (rooms(); as rooms) {
+  @if (slot(); as slot) {
+    <h2 role="status">
+      {{ rooms.length === 1 ? '1 room' : rooms.length + ' rooms' }} free: {{ formatDay(slot.date) }},
+      {{ slot.start }} to {{ slot.end }}
+    </h2>
+    <div class="card-grid">
+      @for (room of rooms; track room.id) {
+        <app-room-card [room]="room" actionLabel="Book" [params]="slot" />
+      }
+    </div>
+    @if (rooms.length === 0) {
+      <p class="empty"><strong>No room is free</strong> Try another time or fewer people.</p>
+    }
+  }
+}

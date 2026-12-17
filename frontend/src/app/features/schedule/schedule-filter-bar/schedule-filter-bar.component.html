@@ -1,0 +1,42 @@
+<div class="toolbar">
+  <mat-button-toggle-group aria-label="Quick date ranges" hideSingleSelectionIndicator [value]="activePreset()">
+    @for (preset of presets; track preset.label) {
+      <mat-button-toggle [value]="preset.label" (change)="datesChange.emit(preset)">
+        {{ preset.label }}
+      </mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+
+  <mat-form-field class="range">
+    <mat-label>Dates</mat-label>
+    <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
+      <input
+        matStartDate
+        formControlName="from"
+        placeholder="From"
+        aria-label="From date"
+        (dateChange)="picker.opened || applyRange()"
+      />
+      <input
+        matEndDate
+        formControlName="to"
+        placeholder="To"
+        aria-label="To date"
+        (dateChange)="picker.opened || applyRange()"
+      />
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="picker" />
+    <mat-date-range-picker #picker (closed)="applyRange()" />
+    <mat-error>Enter a from date and a later to date, as dd/mm/yyyy.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field class="room">
+    <mat-label>Room</mat-label>
+    <mat-select [value]="filters().roomId ?? allRooms" (selectionChange)="selectRoom($event.value)">
+      <mat-option [value]="allRooms">All rooms</mat-option>
+      @for (room of rooms(); track room.id) {
+        <mat-option [value]="room.id">{{ room.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>

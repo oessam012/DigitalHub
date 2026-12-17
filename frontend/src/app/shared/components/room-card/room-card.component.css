@@ -1,0 +1,21 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+ul {
+  list-style: none;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+  color: var(--muted);
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+a {
+  margin-top: auto;
+}

@@ -1,0 +1,13 @@
+<mat-form-field>
+  <mat-label>{{ label() }}</mat-label>
+  <input
+    matInput
+    [matDatepicker]="picker"
+    [value]="date()"
+    [min]="minDate()"
+    (dateChange)="select($event.value)"
+    placeholder="dd/mm/yyyy"
+  />
+  <mat-datepicker-toggle matIconSuffix [for]="picker" />
+  <mat-datepicker #picker />
+</mat-form-field>

@@ -1,0 +1,12 @@
+<h2>{{ room().name }}</h2>
+<ul>
+  <li><app-icon name="people" /> {{ room().capacity }} people</li>
+  <li><app-icon name="floor" /> Floor {{ room().floor }}</li>
+</ul>
+<a
+  matButton="outlined"
+  [routerLink]="['/rooms', room().id]"
+  [queryParams]="params()"
+  [attr.aria-label]="actionLabel() + ': ' + room().name"
+  >{{ actionLabel() }}</a
+>

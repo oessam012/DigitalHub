@@ -1,0 +1,45 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.room {
+  width: 240px;
+}
+.day {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.day app-date-field {
+  width: 180px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .room,
+  .day {
+    width: 100%;
+  }
+  .day app-date-field {
+    flex: 1;
+  }
+}

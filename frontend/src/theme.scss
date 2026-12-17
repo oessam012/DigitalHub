@@ -1,0 +1,77 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$azure-palette,
+      ),
+      typography: (
+        plain-family: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+        brand-family: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      ),
+      density: -1,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: #0b5c8a,
+      on-primary: #ffffff,
+      primary-container: #dcedf7,
+      on-primary-container: #073f60,
+      secondary-container: #dcedf7,
+      on-secondary-container: #073f60,
+      surface: #ffffff,
+      on-surface: #1b2733,
+      on-surface-variant: #52616f,
+      outline: #9aa8b5,
+      outline-variant: #dde5ec,
+      error: #b42318,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 8px,
+      outlined-container-shape: 8px,
+      text-container-shape: 8px,
+    )
+  );
+  @include mat.button-toggle-overrides(
+    (
+      shape: 8px,
+      height: 40px,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 8px,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 14px,
+      container-color: #ffffff,
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: #ffffff,
+      calendar-container-shape: 14px,
+    )
+  );
+  @include mat.select-overrides(
+    (
+      panel-background-color: #ffffff,
+    )
+  );
+  @include mat.paginator-overrides(
+    (
+      container-background-color: transparent,
+    )
+  );
+}

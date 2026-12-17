@@ -1,0 +1,34 @@
+<div class="card">
+  <h2>Book this room</h2>
+  <p class="muted">{{ formatDay(date()) }}</p>
+
+  @if (startTimes(date()).length === 0) {
+    <p class="over">There are no times left to book on this day. Choose a later date.</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <mat-form-field>
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" autocomplete="off" [maxlength]="rules.titleMaxLength" />
+        <mat-error>Enter a title of up to {{ rules.titleMaxLength }} characters.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Booked by (name or email)</mat-label>
+        <input matInput formControlName="bookedBy" [maxlength]="rules.bookedByMaxLength" />
+        <mat-error>Enter a name or email of up to {{ rules.bookedByMaxLength }} characters.</mat-error>
+      </mat-form-field>
+
+      <app-time-slot-fields [start]="form.controls.startTime" [end]="form.controls.endTime" [date]="date()" />
+      <p class="hint muted">Open {{ rules.openingTime }} to {{ rules.closingTime }}. Up to 4 hours per booking.</p>
+
+      @if (slotErrorMessage(form.errors); as message) {
+        <div class="alert alert-error" role="alert">{{ message }}</div>
+      }
+      @if (serverError(); as message) {
+        <div class="alert alert-error" role="alert">{{ message }}</div>
+      }
+
+      <button matButton="filled" type="submit" [disabled]="saving()">{{ saving() ? 'Booking…' : 'Book room' }}</button>
+    </form>
+  }
+</div>

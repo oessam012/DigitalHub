@@ -1,0 +1,15 @@
+<header>
+  <div class="bar">
+    <a class="brand" routerLink="/rooms"
+      ><span class="mark"><app-icon name="calendar" /></span> Room booking</a
+    >
+    <nav aria-label="Main">
+      <a routerLink="/rooms" routerLinkActive="active" ariaCurrentWhenActive="page">Rooms</a>
+      <a routerLink="/schedule" routerLinkActive="active" ariaCurrentWhenActive="page">Schedule</a>
+      <a routerLink="/find" routerLinkActive="active" ariaCurrentWhenActive="page">Find a room</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <router-outlet />
+</main>

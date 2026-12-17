@@ -1,0 +1,16 @@
+<header class="page-header">
+  <h1>Rooms</h1>
+  <p class="muted">Choose a room to see its bookings and book it.</p>
+</header>
+
+<app-load-state [loading]="rooms.isLoading()" [error]="error()" (retry)="rooms.reload()" />
+
+@if (rooms.hasValue()) {
+  <div class="card-grid">
+    @for (room of rooms.value(); track room.id) {
+      <app-room-card [room]="room" actionLabel="View and book" [params]="scheduleParams" />
+    } @empty {
+      <p class="empty">No rooms have been set up yet.</p>
+    }
+  </div>
+}
